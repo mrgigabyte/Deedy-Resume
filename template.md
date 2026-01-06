@@ -5,7 +5,7 @@ This guide explains how to set up dependencies, fill the JSON config, and render
 ## Prerequisites
 - Python 3.8+.
 - XeLaTeX installed and on PATH (for `--compile` option).
-- Python deps: `pip install jinja2`.
+- Python deps from `requirements.txt`.
 
 ## Key Files
 - `MacFonts/config.json` — all resume data and section definitions (user-editable).
@@ -14,11 +14,22 @@ This guide explains how to set up dependencies, fill the JSON config, and render
 - `MacFonts/config.py` — default paths and flags (rarely touched).
 
 ## Quick Start
+### 1) Create and activate a virtual environment (recommended)
 ```bash
 cd /Users/rickursion/projects/personal/Deedy-Resume
-pip install jinja2
+python3 -m venv .venv
+source .venv/bin/activate  # on macOS/Linux
+# .\.venv\Scripts\activate  # on Windows PowerShell
+```
 
-# Render only
+### 2) Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3) Render / compile
+```bash
+cd /Users/rickursion/projects/personal/Deedy-Resume
 python MacFonts/generate.py \
   --config MacFonts/config.json \
   --template MacFonts/deedy_resume_template.xtx \
