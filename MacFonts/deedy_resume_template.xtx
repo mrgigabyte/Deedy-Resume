@@ -1,0 +1,141 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Deedy - One Page Two Column Resume (Jinja-templated)
+% Version 1.2 (16/9/2014) base, templated for JSON-driven content
+%
+% IMPORTANT: THIS TEMPLATE NEEDS TO BE COMPILED WITH XeLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[]{deedy-resume}
+\usepackage{fancyhdr}
+ 
+\pagestyle{fancy}
+\fancyhf{}
+ 
+\rfoot{Page \thepage \hspace{1pt}}
+
+{% macro date_range(item) -%}
+{%- if item.start and item.end -%}
+{{ item.start|latex }} -- {{ item.end|latex }}
+{%- elif item.start -%}
+{{ item.start|latex }}
+{%- elif item.end -%}
+{{ item.end|latex }}
+{%- endif -%}
+{%- endmacro %}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LAST UPDATED DATE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lastupdated
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TITLE NAME
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\namesection{ {{ personal.first|latex }} }{ {{ personal.last|latex }} }{%
+  \urlstyle{same}%
+  {%- for contact in personal.contacts -%}
+    {%- if not loop.first %} | {% endif -%}
+    {%- if contact.href -%}
+      \href{ {{ contact.href|latex }} }{ {{ contact.text|latex }} }
+    {%- else -%}
+      {{ contact.text|latex }}
+    {%- endif -%}
+  {%- endfor -%}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLUMN ONE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.33\textwidth}
+{% for section in sections if section.position == "left" %}
+\section{ {{ section.title|latex }} }
+{% if section.type == "entry_list" %}
+  {% for item in section.items %}
+  {% set heading = item.school or item.company or item.name %}
+  {% set sub = item.degree or item.title or item.role %}
+  \subsection{ {{ heading|latex }} }
+  {% if sub %}\descript{| {{ sub|latex }} }{% endif %}
+  \location{ {{ date_range(item) }}{% if item.location %} | {{ item.location|latex }}{% endif %} }
+  {% for detail in item.details or [] %}
+  {{ detail|latex }}\\
+  {% endfor %}
+  {% if item.summary %}{{ item.summary|latex }}{% endif %}
+  {% if item.bullets %}
+  \begin{tightemize}
+    {% for b in item.bullets %}
+    \item {{ b|latex }}
+    {% endfor %}
+  \end{tightemize}
+  {% endif %}
+  \sectionsep
+  {% endfor %}
+{% elif section.type == "link_list" %}
+  {% for link in section.items %}
+  {{ link.label|latex }}:// \href{ {{ link.url|latex }} }{\bf {{ link.text|latex }} } \\
+  {% endfor %}
+{% elif section.type == "grouped_list" %}
+  {% for group in section.groups %}
+  \subsection{ {{ group.title|latex }} }
+  {% for course in group.courses %}
+  {{ course|latex }} \\
+  {% endfor %}
+  \sectionsep
+  {% endfor %}
+{% elif section.type == "grouped_lines" %}
+  {% for group in section.groups %}
+  \subsection{ {{ group.title|latex }} }
+    {% for line in group.lines %}
+    \location{ {{ line.label|latex }} }
+    {{ line.items|join(" \\textbullet{} ")|latex }} \\
+    {% endfor %}
+  \sectionsep
+  {% endfor %}
+{% endif %}
+{% endfor %}
+\end{minipage}
+
+\hfill
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLUMN TWO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.66\textwidth}
+{% for section in sections if section.position == "right" %}
+\section{ {{ section.title|latex }} }
+{% if section.type == "entry_list" %}
+  {% for item in section.items %}
+  {% set heading = item.school or item.company or item.name %}
+  {% set sub = item.degree or item.title or item.role %}
+  \runsubsection{ {{ heading|latex }} }
+  {% if sub %}\descript{| {{ sub|latex }} }{% endif %}
+  \location{ {{ date_range(item) }}{% if item.location %} | {{ item.location|latex }}{% endif %} }
+  {% if item.summary %}{{ item.summary|latex }}{% endif %}
+  {% if item.bullets %}
+  \begin{tightemize}
+    {% for b in item.bullets %}
+    \item {{ b|latex }}
+    {% endfor %}
+  \end{tightemize}
+  {% endif %}
+  \sectionsep
+  {% endfor %}
+{% elif section.type == "table" %}
+  \begin{tabular}{rll}
+  {% for a in section.rows %}
+  {{ a.year|latex }} & {{ a.result|latex }}  & {{ a.description|latex }}\\
+  {% endfor %}
+  \end{tabular}
+  \sectionsep
+{% elif section.type == "bibliography" %}
+  \renewcommand\refname{\vskip -1.5cm}
+  \bibliographystyle{abbrv}
+  \bibliography{ {{ section.bibfile|latex }} }
+  {% if section.include_all %}\nocite{*}{% endif %}
+{% endif %}
+{% endfor %}
+\end{minipage}
+
+\end{document}
+

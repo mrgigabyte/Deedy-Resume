@@ -1,0 +1,213 @@
+{
+  "personal": {
+    "first": "Nandan",
+    "last": "Agarwal",
+    "contacts": [
+      { "href": "http://debarghyadas.com", "text": "debarghyadas.com" },
+      { "href": "http://fb.co/dd", "text": "fb.co/dd" },
+      { "href": "mailto:deedy@fb.com", "text": "deedy@fb.com" },
+      { "text": "607.379.5733" },
+      { "href": "mailto:dd367@cornell.edu", "text": "dd367@cornell.edu" }
+    ]
+  },
+  "sections": [
+    {
+      "id": "education",
+      "title": "Education",
+      "position": "left",
+      "type": "entry_list",
+      "items": [
+        {
+          "school": "Cornell University",
+          "degree": "MEng in Computer Science",
+          "start": "Jan 2014",
+          "end": "Dec 2014",
+          "location": "Ithaca, NY",
+          "details": []
+        },
+        {
+          "school": "Cornell University",
+          "degree": "BS in Computer Science",
+          "start": "Aug 2010",
+          "end": "May 2014",
+          "location": "Ithaca, NY",
+          "details": [
+            "College of Engineering",
+            "Magna Cum Laude",
+            "Cum. GPA: 3.83 / 4.0",
+            "Major GPA: 3.9 / 4.0"
+          ]
+        },
+        {
+          "school": "La Martiniere for Boys",
+          "degree": "",
+          "start": "",
+          "end": "Grad. May 2011",
+          "location": "Kolkata, India",
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Links",
+      "position": "left",
+      "type": "link_list",
+      "items": [
+        { "label": "Facebook", "url": "https://facebook/dd", "text": "dd" },
+        { "label": "Github", "url": "https://github.com/deedydas", "text": "deedydas" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/debarghyadas", "text": "debarghyadas" },
+        { "label": "YouTube", "url": "https://www.youtube.com/user/DeedyDash007", "text": "DeedyDash007" },
+        { "label": "Twitter", "url": "https://twitter.com/debarghya_das", "text": "@debarghya_das" },
+        { "label": "Quora", "url": "https://www.quora.com/Debarghya-Das", "text": "Debarghya-Das" }
+      ]
+    },
+    {
+      "id": "coursework",
+      "title": "Coursework",
+      "position": "left",
+      "type": "grouped_list",
+      "groups": [
+        {
+          "title": "Graduate",
+          "courses": [
+            "Advanced Machine Learning",
+            "Open Source Software Engineering",
+            "Advanced Interactive Graphics",
+            "Compilers + Practicum",
+            "Cloud Computing",
+            "Evolutionary Computation",
+            "Defending Computer Networks",
+            "Machine Learning"
+          ]
+        },
+        {
+          "title": "Undergraduate",
+          "courses": [
+            "Information Retrieval",
+            "Operating Systems",
+            "Artificial Intelligence + Practicum",
+            "Functional Programming",
+            "Computer Graphics + Practicum",
+            "{\\footnotesize \\textit{\\textbf{(Research Asst. \\& Teaching Asst 2x) }}}",
+            "Unix Tools and Scripting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "position": "left",
+      "type": "grouped_lines",
+      "groups": [
+        {
+          "title": "Programming",
+          "lines": [
+            { "label": "Over 5000 lines:", "items": ["Java", "Shell", "Python", "Javascript", "OCaml", "Matlab", "Rails", "\\LaTeX"] },
+            { "label": "Over 1000 lines:", "items": ["C", "C++", "CSS", "PHP", "Assembly"] },
+            { "label": "Familiar:", "items": ["AS3", "iOS", "Android", "MySQL"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Experience",
+      "position": "right",
+      "type": "entry_list",
+      "items": [
+        {
+          "company": "Facebook",
+          "title": "Software Engineer",
+          "start": "Jan 2015",
+          "end": "Present",
+          "location": "New York, NY",
+          "bullets": []
+        },
+        {
+          "company": "Coursera",
+          "title": "KPCB Fellow + Software Engineering Intern",
+          "start": "June 2014",
+          "end": "Sep 2014",
+          "location": "Mountain View, CA",
+          "bullets": [
+            "52 out of 2500 applicants chosen to be a KPCB Fellow 2014.",
+            "Led and shipped Yoda - the admin interface for the new Phoenix platform.",
+            "Full-stack developer across Backbone, Jade, Stylus, Require and Scala/Play."
+          ]
+        },
+        {
+          "company": "Google",
+          "title": "Software Engineering Intern",
+          "start": "May 2013",
+          "end": "Aug 2013",
+          "location": "Mountain View, CA",
+          "bullets": [
+            "Worked on the YouTube Captions team in Javascript and Python to design and develop the full stack to add and edit Automatic Speech Recognition captions.",
+            "Created a backbone.js-like framework for the Captions editor."
+          ]
+        },
+        {
+          "company": "Phabricator",
+          "title": "Open Source Contributor \\& Team Leader",
+          "start": "Jan 2013",
+          "end": "May 2013",
+          "location": "Palo Alto, CA \\& Ithaca, NY",
+          "bullets": [
+            "Phabricator is used daily by Facebook, Dropbox, Quora, Asana and more.",
+            "Created the Meme generator and more in PHP and Shell.",
+            "Led a team from MIT, Cornell, IC London and UHelsinki for the project."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "position": "right",
+      "type": "entry_list",
+      "items": [
+        {
+          "name": "Cornell Robot Learning Lab",
+          "title": "Researcher",
+          "start": "Jan 2014",
+          "end": "Jan 2015",
+          "location": "Ithaca, NY",
+          "summary": "Worked with \\textbf{\\href{http://www.cs.cornell.edu/~ashesh/}{Ashesh Jain}} and \\textbf{\\href{http://www.cs.cornell.edu/~asaxena/}{Prof Ashutosh Saxena}} to create \\textbf{PlanIt}, a tool which learns from large scale user preference feedback to plan robot trajectories in human environments."
+        },
+        {
+          "name": "Cornell Phonetics Lab",
+          "title": "Head Undergraduate Researcher",
+          "start": "Mar 2012",
+          "end": "May 2013",
+          "location": "Ithaca, NY",
+          "summary": "Led the development of \\textbf{QuickTongue}, the first ever breakthrough tongue-controlled game with \\textbf{\\href{http://conf.ling.cornell.edu/~tilsen/}{Prof Sam Tilsen}} to aid in Linguistics research."
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "title": "Awards",
+      "position": "right",
+      "type": "table",
+      "rows": [
+        { "year": "2014", "result": "top 52/2500", "description": "KPCB Engineering Fellow" },
+        { "year": "2014", "result": "1\\textsuperscript{st}/50", "description": "Microsoft Coding Competition, Cornell" },
+        { "year": "2013", "result": "National", "description": "Jump Trading Challenge Finalist" },
+        { "year": "2013", "result": "7\\textsuperscript{th}/120", "description": "CS 3410 Cache Race Bot Tournament" },
+        { "year": "2012", "result": "2\\textsuperscript{nd}/150", "description": "CS 3110 Biannual Intra-Class Bot Tournament" },
+        { "year": "2011", "result": "National", "description": "Indian National Mathematics Olympiad (INMO) Finalist" }
+      ]
+    },
+    {
+      "id": "publications",
+      "title": "Publications",
+      "position": "right",
+      "type": "bibliography",
+      "bibfile": "publications",
+      "include_all": true
+    }
+  ]
+}
+

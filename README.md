@@ -9,6 +9,17 @@ As of **v1.2**, there is an option to choose from two templates:
 
 It is licensed under the Apache License 2.0.
 
+## JSON-driven generation (MacFonts)
+You can now render the MacFonts resume from JSON via a Jinja template.
+
+1. Install Python deps: `pip install jinja2`.
+2. Edit `MacFonts/config.json` with your content (schema matches the template placeholders).
+3. Optional defaults live in `MacFonts/config.py` (paths, compile toggle).
+4. Generate a new .tex/.xtx: `python MacFonts/generate.py --out my_resume.tex`
+   - If `--out` is omitted, the script will prompt for a filename.
+   - Add `--compile` to run `xelatex` after rendering (requires XeLaTeX installed).
+5. The Jinja template lives at `MacFonts/deedy_resume_template.xtx`. Styling/layout stays intact; only content is driven from JSON.
+
 ## Motivation
 
 Common LaTeX resume-builders such as [**moderncv**](http://www.latextemplates.com/template/moderncv-cv-and-cover-letter)  and the [**friggeri-cv**](https://github.com/afriggeri/cv) look great if you're looking for a multi-page resume with numerous citations, but usually imperfect for making a thorough, single-page one. A lot of companies today search resumes based on [keywords](http://www.businessinsider.com/most-big-companies-have-a-tracking-system-that-scans-your-resume-for-keywords-2012-1) but at the same time require/prefer a one-page resume, especially for undergraduates. 
