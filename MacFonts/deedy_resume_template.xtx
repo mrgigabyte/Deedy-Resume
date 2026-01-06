@@ -14,14 +14,20 @@
 \rfoot{Page \thepage \hspace{1pt}}
 
 {% macro date_range(item) -%}
-{%- if item.start and item.end -%}
-{{ item.start|latex }} -- {{ item.end|latex }}
-{%- elif item.start -%}
-{{ item.start|latex }}
-{%- elif item.end -%}
-{{ item.end|latex }}
+{%- set start = item.get("start") if item is mapping else None -%}
+{%- set end = item.get("end") if item is mapping else None -%}
+{%- if start and end -%}
+{{ start|latex }} -- {{ end|latex }}
+{%- elif start -%}
+{{ start|latex }}
+{%- elif end -%}
+{{ end|latex }}
 {%- endif -%}
 {%- endmacro %}
+
+{# Helpers #}
+{%- set personal_data = personal|default({}) -%}
+{%- set sections_list = sections|default([]) -%}
 
 \begin{document}
 
@@ -33,14 +39,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TITLE NAME
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\namesection{ {{ personal.first|latex }} }{ {{ personal.last|latex }} }{%
+{% set first = personal_data.get("first","") %}
+{% set last = personal_data.get("last","") %}
+{% set contacts = personal_data.get("contacts", []) %}
+\namesection{ {{ first|latex }} }{ {{ last|latex }} }{
   \urlstyle{same}%
-  {%- for contact in personal.contacts -%}
+  {%- for contact in contacts -%}
     {%- if not loop.first %} | {% endif -%}
-    {%- if contact.href -%}
-      \href{ {{ contact.href|latex }} }{ {{ contact.text|latex }} }
+    {%- set has_href = contact.href is defined -%}
+    {%- set href_val = contact.href if has_href else None -%}
+    {%- set text_val = contact.text if contact.text is defined else contact -%}
+    {%- if has_href and href_val -%}
+      \href{ {{ href_val|latex }} }{ {{ text_val|latex }} }
     {%- else -%}
-      {{ contact.text|latex }}
+      {{ text_val|latex }}
     {%- endif -%}
   {%- endfor -%}
 }
@@ -49,46 +61,57 @@
 % COLUMN ONE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{minipage}[t]{0.33\textwidth}
-{% for section in sections if section.position == "left" %}
-\section{ {{ section.title|latex }} }
-{% if section.type == "entry_list" %}
-  {% for item in section.items %}
-  {% set heading = item.school or item.company or item.name %}
-  {% set sub = item.degree or item.title or item.role %}
+{% for section in sections_list if section.get("position") == "left" %}
+{%- set title = section.get("title","") -%}
+\section{ {{ title|latex }} }
+{% if section.get("type") == "entry_list" %}
+  {% set entries = section.get("items", []) %}
+  {% for item in entries %}
+  {% set heading = item.get("school") or item.get("company") or item.get("name") or "" %}
+  {% set sub = item.get("degree") or item.get("title") or item.get("role") %}
   \subsection{ {{ heading|latex }} }
   {% if sub %}\descript{| {{ sub|latex }} }{% endif %}
-  \location{ {{ date_range(item) }}{% if item.location %} | {{ item.location|latex }}{% endif %} }
-  {% for detail in item.details or [] %}
+  {% set loc = item.get("location") %}
+  \location{ {{ date_range(item) }}{% if loc %} | {{ loc|latex }}{% endif %} }
+  {% for detail in item.get("details", []) %}
   {{ detail|latex }}\\
   {% endfor %}
-  {% if item.summary %}{{ item.summary|latex }}{% endif %}
-  {% if item.bullets %}
+  {% set summary = item.get("summary") %}
+  {% if summary %}{{ summary|latex }}{% endif %}
+  {% set bullets = item.get("bullets", []) %}
+  {% if bullets %}
   \begin{tightemize}
-    {% for b in item.bullets %}
+    {% for b in bullets %}
     \item {{ b|latex }}
     {% endfor %}
   \end{tightemize}
   {% endif %}
   \sectionsep
   {% endfor %}
-{% elif section.type == "link_list" %}
-  {% for link in section.items %}
-  {{ link.label|latex }}:// \href{ {{ link.url|latex }} }{\bf {{ link.text|latex }} } \\
+{% elif section.get("type") == "link_list" %}
+  {% set links = section.get("items", []) %}
+  {% for link in links %}
+  {% set label = link.get("label","") %}
+  {% set url = link.get("url","") %}
+  {% set text = link.get("text","") %}
+  {{ label|latex }}:// \href{ {{ url|latex }} }{\bf {{ text|latex }} } \\
   {% endfor %}
-{% elif section.type == "grouped_list" %}
-  {% for group in section.groups %}
-  \subsection{ {{ group.title|latex }} }
-  {% for course in group.courses %}
+{% elif section.get("type") == "grouped_list" %}
+  {% set groups = section.get("groups", []) %}
+  {% for group in groups %}
+  \subsection{ {{ group.get("title","")|latex }} }
+  {% for course in group.get("courses", []) %}
   {{ course|latex }} \\
   {% endfor %}
   \sectionsep
   {% endfor %}
-{% elif section.type == "grouped_lines" %}
-  {% for group in section.groups %}
-  \subsection{ {{ group.title|latex }} }
-    {% for line in group.lines %}
-    \location{ {{ line.label|latex }} }
-    {{ line.items|join(" \\textbullet{} ")|latex }} \\
+{% elif section.get("type") == "grouped_lines" %}
+  {% set groups = section.get("groups", []) %}
+  {% for group in groups %}
+  \subsection{ {{ group.get("title","")|latex }} }
+    {% for line in group.get("lines", []) %}
+    \location{ {{ line.get("label","")|latex }} }
+    {{ line.get("items", [])|join(" \\textbullet{} ")|latex }} \\
     {% endfor %}
   \sectionsep
   {% endfor %}
@@ -102,37 +125,44 @@
 % COLUMN TWO
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{minipage}[t]{0.66\textwidth}
-{% for section in sections if section.position == "right" %}
-\section{ {{ section.title|latex }} }
-{% if section.type == "entry_list" %}
-  {% for item in section.items %}
-  {% set heading = item.school or item.company or item.name %}
-  {% set sub = item.degree or item.title or item.role %}
+{% for section in sections_list if section.get("position") == "right" %}
+{%- set title = section.get("title","") -%}
+\section{ {{ title|latex }} }
+{% if section.get("type") == "entry_list" %}
+  {% set entries = section.get("items", []) %}
+  {% for item in entries %}
+  {% set heading = item.get("school") or item.get("company") or item.get("name") or "" %}
+  {% set sub = item.get("degree") or item.get("title") or item.get("role") %}
   \runsubsection{ {{ heading|latex }} }
   {% if sub %}\descript{| {{ sub|latex }} }{% endif %}
-  \location{ {{ date_range(item) }}{% if item.location %} | {{ item.location|latex }}{% endif %} }
-  {% if item.summary %}{{ item.summary|latex }}{% endif %}
-  {% if item.bullets %}
+  {% set loc = item.get("location") %}
+  \location{ {{ date_range(item) }}{% if loc %} | {{ loc|latex }}{% endif %} }
+  {% set summary = item.get("summary") %}
+  {% if summary %}{{ summary|latex }}{% endif %}
+  {% set bullets = item.get("bullets", []) %}
+  {% if bullets %}
   \begin{tightemize}
-    {% for b in item.bullets %}
+    {% for b in bullets %}
     \item {{ b|latex }}
     {% endfor %}
   \end{tightemize}
   {% endif %}
   \sectionsep
   {% endfor %}
-{% elif section.type == "table" %}
+{% elif section.get("type") == "table" %}
+  {% set rows = section.get("rows", []) %}
   \begin{tabular}{rll}
-  {% for a in section.rows %}
-  {{ a.year|latex }} & {{ a.result|latex }}  & {{ a.description|latex }}\\
+  {% for a in rows %}
+  {{ a.get("year","")|latex }} & {{ a.get("result","")|latex }}  & {{ a.get("description","")|latex }}\\
   {% endfor %}
   \end{tabular}
   \sectionsep
-{% elif section.type == "bibliography" %}
+{% elif section.get("type") == "bibliography" %}
+  {% set bibfile = section.get("bibfile","") %}
   \renewcommand\refname{\vskip -1.5cm}
   \bibliographystyle{abbrv}
-  \bibliography{ {{ section.bibfile|latex }} }
-  {% if section.include_all %}\nocite{*}{% endif %}
+  \bibliography{ {{ bibfile|latex }} }
+  {% if section.get("include_all") %}\nocite{*}{% endif %}
 {% endif %}
 {% endfor %}
 \end{minipage}

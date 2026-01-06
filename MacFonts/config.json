@@ -193,12 +193,8 @@
       "type": "table",
       "rows": [
         { "year": "2014", "result": "top 52/2500", "description": "KPCB Engineering Fellow" },
-        { "year": "2014", "result": "1\\textsuperscript{st}/50", "description": "Microsoft Coding Competition, Cornell" },
-        { "year": "2013", "result": "National", "description": "Jump Trading Challenge Finalist" },
-        { "year": "2013", "result": "7\\textsuperscript{th}/120", "description": "CS 3410 Cache Race Bot Tournament" },
-        { "year": "2012", "result": "2\\textsuperscript{nd}/150", "description": "CS 3110 Biannual Intra-Class Bot Tournament" },
-        { "year": "2011", "result": "National", "description": "Indian National Mathematics Olympiad (INMO) Finalist" }
-      ]
+        { "year": "2014", "result": "1\\textsuperscript{st}/50", "description": "Microsoft Coding Competition, Cornell" }
+     ]
     },
     {
       "id": "publications",
